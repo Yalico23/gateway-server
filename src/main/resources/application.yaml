@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: gateway-server
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: msvc-customer
+              uri: ${MSVC_CUSTOMER_URL:lb://msvc-customer}
+              predicates:
+                - Path=/customer/**
+              filters:
+                - StripPrefix=1
+
+            - id: msvc-account
+              uri: ${MSVC_ACCOUNT_URL:lb://msvc-account}
+              predicates:
+                - Path=/account/**
+              filters:
+                - StripPrefix=1
+
+            - id: msvc-credit-card
+              uri: ${MSVC_CREDIT_CARD_URL:lb://msvc-credit-card}
+              predicates:
+                - Path=/credit-card/**
+              filters:
+                - StripPrefix=1
+
+            - id: msvc-report
+              uri: ${MSVC_REPORT_URL:lb://msvc-report}
+              predicates:
+                - Path=/report/**
+              filters:
+                - StripPrefix=1
+
+            - id: msvc-credit-product
+              uri: ${MSVC_CREDIT_PRODUCT_URL:lb://msvc-credit-product}
+              predicates:
+                - Path=/credit-product/**
+              filters:
+                - StripPrefix=1
+
+            - id: msvc-debit-card
+              uri: ${MSVC_DEBIT_CARD_URL:lb://msvc-debit-card}
+              predicates:
+                - Path=/debit-card/**
+              filters:
+                - StripPrefix=1
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+      register-with-eureka: true
+      fetch-registry: true
+
+server:
+  port: 9090
+logging:
+  level:
+    org.springframework.cloud.gateway: TRACE # Esto habilita el registro detallado para Spring Cloud Gateway, lo que puede ser útil para depuración y monitoreo.
+
